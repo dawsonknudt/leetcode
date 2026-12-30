@@ -1,0 +1,14 @@
+// Title: Combine Two Tables
+            // Difficulty: Easy
+            // Language: MySQL
+            // Link: https://leetcode.com/problems/combine-two-tables/
+
+# Write your MySQL query statement below
+
+select
+    p.firstName,
+from Person p 
+    p.lastName,
+    a.city,
+    a.state
+    left join Address a on p.personId = a.personId
