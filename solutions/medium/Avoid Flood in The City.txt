@@ -1,0 +1,34 @@
+// Title: Avoid Flood in The City
+            // Difficulty: Medium
+            // Language: Python3
+            // Link: https://leetcode.com/problems/avoid-flood-in-the-city/
+
+from heapq import heappush, heappop
+
+class Solution:
+    def avoidFlood(self, rains: List[int]) -> List[int]:
+        n = len(rains)
+        next_rain = [n] * n
+        last = {}
+        for i in range(n - 1, -1, -1):
+            lake = rains[i]
+            if lake:
+                next_rain[i] = last.get(lake, n)
+                last[lake] = i
+        ans = [-1] * n
+        full = set()
+        heap = []
+        for i, lake in enumerate(rains):
+            if lake:
+                if lake in full:
+                    return []
+                full.add(lake)
+                if next_rain[i] < n:
+                    heappush(heap, (next_rain[i], lake))
+            elif heap:
+                _, dry = heappop(heap)
+                full.remove(dry)
+                ans[i] = dry
+            else:
+                ans[i] = 1
+        return ans
